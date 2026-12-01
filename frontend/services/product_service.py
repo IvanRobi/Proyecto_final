@@ -14,6 +14,28 @@ class ProductService:
             return None, f"Sin conexión con el servidor: {e}"
 
     @staticmethod
+    def search_by_name(name: str) -> Tuple[Optional[List[Dict]], Optional[str]]:
+        clean_name = name.strip()
+        if not clean_name:
+            return None, "Ingresá un nombre de producto para buscar."
+
+        try:
+            res = requests.get(
+                f"{API_BASE_URL}/search",
+                params={"name": clean_name},
+                timeout=5
+            )
+            if res.status_code == 200:
+                return res.json(), None
+            try:
+                detail = res.json().get("detail", f"Error {res.status_code} al buscar productos")
+            except ValueError:
+                detail = f"Error {res.status_code} al buscar productos"
+            return None, detail
+        except requests.exceptions.RequestException as e:
+            return None, f"Error de red al buscar productos: {e}"
+
+    @staticmethod
     def create(name: str, price: float, stock: int) -> Tuple[Optional[Dict], Optional[str]]:
         payload = {"name": name, "price": price, "stock": stock}
         try:

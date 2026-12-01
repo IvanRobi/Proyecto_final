@@ -21,6 +21,21 @@ class ProductController:
         return dict(row)
 
     @staticmethod
+    def search_products_by_name(conn: sqlite3.Connection, name: str):
+        """
+        Busca productos por coincidencia parcial de nombre (Requerimiento B).
+        Si el texto queda vacío tras strip(), devuelve 400 Bad Request.
+        """
+        clean_name = name.strip()
+        if not clean_name:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Debe ingresar un nombre o término de búsqueda."
+            )
+        rows = ProductModel.search_by_name(conn, clean_name)
+        return [dict(row) for row in rows]
+
+    @staticmethod
     def create_product(conn: sqlite3.Connection, date: ProductCreate):
         new_id = ProductModel.create(conn, date.name ,date.price ,date.stock)
         return{**date.model_dump(), "id": new_id}

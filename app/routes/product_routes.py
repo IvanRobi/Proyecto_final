@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, Query
 import sqlite3
 from typing import List
 
@@ -11,6 +11,13 @@ router = APIRouter(prefix="/products", tags=["Products"])
 @router.get("/", response_model=List[ProductResponse])
 def get_products(db: sqlite3.Connection = Depends(get_db_connection)):
     return ProductController.list_products(db)
+
+@router.get("/search", response_model=List[ProductResponse], status_code=status.HTTP_200_OK)
+def search_products(
+    name: str = Query(..., min_length=1, description="Texto parcial del nombre del producto"),
+    db: sqlite3.Connection = Depends(get_db_connection)
+):
+    return ProductController.search_products_by_name(db, name)
 
 @router.get("/{product_id}", response_model=ProductResponse)
 def get_product(product_id: int, db: sqlite3.Connection = Depends(get_db_connection)):

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, status, HTTPException
+from fastapi import APIRouter, Depends, status, HTTPException, Query
 import sqlite3
 from typing import List
 
@@ -11,6 +11,27 @@ router = APIRouter(prefix="/customers", tags=["Customers"])
 @router.get("/", response_model=List[CustomerResponse])
 def get_customers(db: sqlite3.Connection = Depends(get_db_connection)):
     return [dict(r) for r in CustomerModel.get_all(db)]
+
+@router.get("/search", response_model=CustomerResponse, status_code=status.HTTP_200_OK)
+def search_customer_by_email(
+    email: str = Query(..., min_length=1, description="Email exacto del cliente a buscar"),
+    db: sqlite3.Connection = Depends(get_db_connection)
+):
+    clean_email = email.strip()
+    if not clean_email:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="El parámetro email no puede estar vacío."
+        )
+
+    customer = CustomerModel.get_by_email(db, clean_email)
+    if not customer:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No se encontró ningún cliente con el email '{clean_email}'."
+        )
+
+    return dict(customer)
 
 @router.post("/", response_model=CustomerResponse, status_code=status.HTTP_201_CREATED)
 def create_customer(data: CustomerCreate, db: sqlite3.Connection = Depends(get_db_connection)):

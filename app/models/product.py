@@ -16,6 +16,21 @@ class ProductModel:
         return cursor.fetchone()
 
     @staticmethod
+    def search_by_name(conn: sqlite3.Connection, name: str) -> List[sqlite3.Row]:
+        patron = f"%{name.strip()}%"
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            SELECT id, name, price, stock
+            FROM products
+            WHERE name LIKE ? COLLATE NOCASE
+            ORDER BY name ASC, id ASC
+            """,
+            (patron,)
+        )
+        return cursor.fetchall()
+    
+    @staticmethod
     def create(conn: sqlite3.Connection, name: str, price: float, stock: int) -> int:
         cursor = conn.cursor()
         cursor.execute("INSERT INTO products (name,price, stock) VALUES (?,?,?)", (name,price, stock))
