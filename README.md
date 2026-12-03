@@ -5,7 +5,7 @@
 ### 1. Crear la estructura del proyecto
 Organizar las carpetas siguiendo el patrón MVC (backend) y modular (frontend):
 
-"""
+"""text
 proyecto_tp/
 ├── app/
 │   ├── controllers/   # Lógica de negocio y transacciones
