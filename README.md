@@ -5,26 +5,24 @@
 ### 1. Crear la estructura del proyecto
 Organizar las carpetas siguiendo el patrón MVC (backend) y modular (frontend):
 
-"""text
+```text
 proyecto_tp/
 ├── app/
-│   ├── controllers/   # Lógica de negocio y transacciones
-│   ├── models/        # Consultas SQL parametrizadas
-│   ├── routes/        # Endpoints REST (products, customers, sales)
-│   ├── views/         # Schemas Pydantic
-│   └── database.py    # Conexión SQLite3 y creación de tablas
+│   ├── controladores/      # Lógica de negocio y transacciones
+│   ├── modelos/            # Consultas SQL parametrizadas
+│   ├── rutas/              # Endpoints REST (productos, clientes, ventas)
+│   ├── vistas/             # Schemas Pydantic
+│   └── base_de_datos.py    # Conexión SQLite3 y creación de tablas
 ├── frontend/
-│   ├── components/    # Widgets reutilizables y sidebar
-│   ├── services/      # Llamadas HTTP con requests
-│   ├── views/         # Pantallas y Pauta Desafío
-│   ├── app.py         # MainWindow y navegación
-│   └── config.py      # Constantes visuales y URL de la API
-├── main.py            # Servidor FastAPI / Uvicorn
-├── run_gui.py         # Launcher de la interfaz gráfica
-├── requirements.txt   # Dependencias
-└── .gitignore         # Ignorar .venv/, __pycache__/ y *.db
-
-"""
+│   ├── componentes/        # Widgets reutilizables y sidebar
+│   ├── servicios/          # Llamadas HTTP con requests
+│   ├── views/              # Pantallas y Pauta Desafío
+│   ├── app.py              # MainWindow y navegación
+│   └── config.py           # Constantes visuales y URL de la API
+├── main.py                 # Servidor FastAPI / Uvicorn
+├── run_gui.py              # Launcher de la interfaz gráfica
+├── requisitos.txt          # Dependencias
+└── .gitignore              # Ignorar .venv/, __pycache__/ y *.db
 
 ### 2. Preparar el entorno virtual e instalar dependencias
 En la raíz del proyecto, crear el entorno virtual e instalar las librerías necesarias:
